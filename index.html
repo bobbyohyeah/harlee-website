@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harlee B — Photography</title>
+  <meta name="description" content="Photography by Harlee B." />
+  <link rel="icon" href="images/harlee.jpeg" />
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --fg: #f4f1ea;
+      --muted: #9a958c;
+      --accent: #c9a45c;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.6rem 2.4rem;
+      z-index: 10;
+      mix-blend-mode: difference;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+    }
+    nav a {
+      color: var(--fg);
+      text-decoration: none;
+      margin-left: 1.8rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 8rem 2.4rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero-copy h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+    }
+    .hero-copy .tagline {
+      color: var(--accent);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      margin-bottom: 1.4rem;
+    }
+    .hero-copy p.lead {
+      color: var(--muted);
+      max-width: 40ch;
+      margin-top: 1.6rem;
+      font-size: 1.05rem;
+    }
+    .portrait {
+      position: relative;
+      justify-self: center;
+    }
+    .portrait img {
+      width: min(360px, 80vw);
+      height: auto;
+      display: block;
+      filter: grayscale(100%) contrast(1.05);
+      transition: filter 0.6s ease;
+      border: 1px solid rgba(244,241,234,0.08);
+    }
+    .portrait img:hover { filter: grayscale(0%) contrast(1); }
+    .portrait::after {
+      content: "";
+      position: absolute;
+      inset: 14px -14px -14px 14px;
+      border: 1px solid var(--accent);
+      z-index: -1;
+    }
+    section.about {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 6rem 2.4rem;
+      text-align: center;
+      border-top: 1px solid rgba(244,241,234,0.08);
+    }
+    section.about h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+    }
+    section.about p { color: var(--muted); }
+    footer {
+      text-align: center;
+      padding: 3rem 2.4rem 4rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      border-top: 1px solid rgba(244,241,234,0.08);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 7rem; }
+      .portrait { order: -1; }
+      nav a { margin-left: 1rem; }
+      header { padding: 1.2rem 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Harlee B</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="hero-copy">
+      <p class="tagline">Photography</p>
+      <h1>Light, framed<br />by Harlee&nbsp;B.</h1>
+      <p class="lead">A photographer working in portrait and natural light — capturing people, place, and the quiet moments in between.</p>
+    </div>
+    <div class="portrait">
+      <img src="images/harlee.jpeg" alt="Portrait of Harlee B" />
+    </div>
+  </main>
+
+  <section class="about" id="about">
+    <h2>About</h2>
+    <p>Harlee B is a photographer drawn to honest portraiture and the texture of everyday light. Each frame is an attempt to hold a single, unrepeatable moment a little longer.</p>
+  </section>
+
+  <footer id="contact">
+    <p>Get in touch — <a href="mailto:hello@harleeb.com">hello@harleeb.com</a></p>
+    <p style="margin-top:0.8rem;">&copy; <span id="yr">2026</span> Harlee B. All rights reserved.</p>
+  </footer>
+
+  <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>
