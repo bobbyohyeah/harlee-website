@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harlee B — Photography</title>
-  <meta name="description" content="Photography by Harlee B." />
+  <title>Harlee B Studios — Photography</title>
+  <meta name="description" content="Harlee B Studios — portrait, event, commercial, and aerial photography by Harlee B." />
   <link rel="icon" href="images/harlee.jpeg" />
   <style>
     :root {
       --bg: #0d0d0f;
+      --panel: #131318;
       --fg: #f4f1ea;
       --muted: #9a958c;
       --accent: #c9a45c;
+      --line: rgba(244,241,234,0.08);
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -22,27 +24,39 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+    .eyebrow {
+      color: var(--accent);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
     header {
       position: fixed;
       top: 0; left: 0; right: 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.6rem 2.4rem;
+      padding: 1.4rem 2.4rem;
       z-index: 10;
-      mix-blend-mode: difference;
+      background: rgba(13,13,15,0.72);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
     .brand {
-      font-weight: 700;
-      letter-spacing: 0.22em;
+      font-family: Georgia, serif;
+      font-weight: 400;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
+    .brand span { color: var(--accent); }
     nav a {
       color: var(--fg);
       text-decoration: none;
       margin-left: 1.8rem;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
     }
@@ -58,36 +72,38 @@
       margin: 0 auto;
     }
     .hero-copy h1 {
-      font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(2.8rem, 7vw, 5.5rem);
-      font-weight: 400;
       line-height: 1.04;
       letter-spacing: -0.01em;
-    }
-    .hero-copy .tagline {
-      color: var(--accent);
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      font-size: 0.8rem;
-      margin-bottom: 1.4rem;
+      margin: 1.2rem 0 0;
     }
     .hero-copy p.lead {
       color: var(--muted);
-      max-width: 40ch;
+      max-width: 42ch;
       margin-top: 1.6rem;
       font-size: 1.05rem;
     }
-    .portrait {
-      position: relative;
-      justify-self: center;
+    .btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.85rem 1.8rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      transition: background 0.3s ease, color 0.3s ease;
     }
+    .btn:hover { background: var(--accent); color: var(--bg); }
+    .portrait { position: relative; justify-self: center; }
     .portrait img {
       width: min(360px, 80vw);
       height: auto;
       display: block;
       filter: grayscale(100%) contrast(1.05);
       transition: filter 0.6s ease;
-      border: 1px solid rgba(244,241,234,0.08);
+      border: 1px solid var(--line);
     }
     .portrait img:hover { filter: grayscale(0%) contrast(1); }
     .portrait::after {
@@ -97,65 +113,160 @@
       border: 1px solid var(--accent);
       z-index: -1;
     }
-    section.about {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 6rem 2.4rem;
+    section { padding: 6rem 2.4rem; border-top: 1px solid var(--line); }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .narrow { max-width: 720px; margin: 0 auto; text-align: center; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0.8rem 0 1.4rem; }
+    .about p { color: var(--muted); font-size: 1.08rem; }
+    .about p + p { margin-top: 1.2rem; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
       text-align: center;
-      border-top: 1px solid rgba(244,241,234,0.08);
     }
-    section.about h2 {
+    .stats .num { font-family: Georgia, serif; font-size: 2.6rem; color: var(--accent); }
+    .stats .label { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 2.2rem 1.8rem;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--accent); }
+    .card .no { color: var(--accent); font-family: Georgia, serif; font-size: 1.1rem; }
+    .card h3 { font-size: 1.35rem; margin: 0.6rem 0 0.8rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .contact { text-align: center; }
+    .contact .email {
       font-family: Georgia, serif;
-      font-weight: 400;
-      font-size: 2rem;
-      margin-bottom: 1.2rem;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      color: var(--fg);
+      text-decoration: none;
+      display: inline-block;
+      margin: 1.4rem 0;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 0.2rem;
     }
-    section.about p { color: var(--muted); }
+    .contact .email:hover { color: var(--accent); }
+    .contact .meta { color: var(--muted); font-size: 0.95rem; }
+    .socials { margin-top: 2rem; }
+    .socials a {
+      color: var(--muted);
+      text-decoration: none;
+      margin: 0 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+    .socials a:hover { color: var(--accent); }
     footer {
       text-align: center;
-      padding: 3rem 2.4rem 4rem;
+      padding: 2.5rem 2.4rem 3.5rem;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       letter-spacing: 0.05em;
-      border-top: 1px solid rgba(244,241,234,0.08);
+      border-top: 1px solid var(--line);
     }
-    footer a { color: var(--accent); text-decoration: none; }
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; text-align: center; padding-top: 7rem; }
       .portrait { order: -1; }
+      header { padding: 1.1rem 1.3rem; }
       nav a { margin-left: 1rem; }
-      header { padding: 1.2rem 1.4rem; }
+      .stats { grid-template-columns: 1fr; gap: 2.4rem; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">Harlee B</div>
+    <div class="brand">Harlee B <span>Studios</span></div>
     <nav>
       <a href="#about">About</a>
+      <a href="#services">Services</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main class="hero">
     <div class="hero-copy">
-      <p class="tagline">Photography</p>
-      <h1>Light, framed<br />by Harlee&nbsp;B.</h1>
-      <p class="lead">A photographer working in portrait and natural light — capturing people, place, and the quiet moments in between.</p>
+      <p class="eyebrow">Photography Studio</p>
+      <h1>Harlee&nbsp;B<br />Studios</h1>
+      <p class="lead">Portrait, event, commercial, and aerial photography — capturing people, place, and the quiet moments in between.</p>
+      <a class="btn" href="#contact">Book a session</a>
     </div>
     <div class="portrait">
-      <img src="images/harlee.jpeg" alt="Portrait of Harlee B" />
+      <img src="images/harlee.jpeg" alt="Harlee B, founder of Harlee B Studios" />
     </div>
   </main>
 
-  <section class="about" id="about">
-    <h2>About</h2>
-    <p>Harlee B is a photographer drawn to honest portraiture and the texture of everyday light. Each frame is an attempt to hold a single, unrepeatable moment a little longer.</p>
+  <section id="about" class="about">
+    <div class="narrow section-head">
+      <p class="eyebrow">About Us</p>
+      <h2>A studio built around light and honesty</h2>
+    </div>
+    <div class="narrow about">
+      <p>Harlee B Studios is an independent photography studio founded by Harlee B, drawn to honest portraiture and the texture of natural light. We work close to our subjects — people, brands, and the places that hold their stories — to make images that feel less posed and more remembered.</p>
+      <p>Every project starts with a conversation. We care about how a frame is going to be used, how it should feel, and the single unrepeatable moment worth holding a little longer. From a quiet portrait to a full event, the goal is the same: photographs you will still want to look at years from now.</p>
+    </div>
+    <div class="wrap stats">
+      <div><div class="num">10+</div><div class="label">Years Behind the Lens</div></div>
+      <div><div class="num">500+</div><div class="label">Sessions Delivered</div></div>
+      <div><div class="num">100%</div><div class="label">Studio &amp; On-Location</div></div>
+    </div>
   </section>
 
-  <footer id="contact">
-    <p>Get in touch — <a href="mailto:hello@harleeb.com">hello@harleeb.com</a></p>
-    <p style="margin-top:0.8rem;">&copy; <span id="yr">2026</span> Harlee B. All rights reserved.</p>
+  <section id="services">
+    <div class="narrow section-head">
+      <p class="eyebrow">What We Do</p>
+      <h2>Services</h2>
+    </div>
+    <div class="wrap services-grid">
+      <div class="card">
+        <div class="no">01</div>
+        <h3>Portraits</h3>
+        <p>Individual, family, and headshot sessions in studio or on location, shaped around who you are.</p>
+      </div>
+      <div class="card">
+        <div class="no">02</div>
+        <h3>Weddings &amp; Events</h3>
+        <p>Unobtrusive coverage that follows the day as it happens — the candid moments alongside the milestones.</p>
+      </div>
+      <div class="card">
+        <div class="no">03</div>
+        <h3>Commercial &amp; Brand</h3>
+        <p>Product, editorial, and brand imagery built for the web, print, and social, on brief and on time.</p>
+      </div>
+      <div class="card">
+        <div class="no">04</div>
+        <h3>Aerial &amp; Drone</h3>
+        <p>Licensed aerial photography for property, landscape, and events — a perspective from above.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="narrow section-head">
+      <p class="eyebrow">Get in Touch</p>
+      <h2>Let's create something</h2>
+    </div>
+    <a class="email" href="mailto:hello@harleeb.com">hello@harleeb.com</a>
+    <p class="meta">Available for bookings worldwide · Studio sessions by appointment</p>
+    <div class="socials">
+      <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance</a>
+      <a href="mailto:hello@harleeb.com">Email</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="yr">2026</span> Harlee B Studios. All rights reserved.</p>
   </footer>
 
   <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
